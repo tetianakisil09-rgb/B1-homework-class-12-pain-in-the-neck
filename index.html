@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework: Character Vocabulary &amp; -ED / -ING (A2)</title>
+<style>
+  :root {
+    --bg: #f8faf9;
+    --card-bg: #ffffff;
+    --primary: #3b6e5c;
+    --primary-light: #e8f1ee;
+    --primary-hover: #2d5547;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --correct-bg: #dcfce7;
+    --correct-border: #22c55e;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #ef4444;
+    --wrong-text: #7f1d1d;
+    --focus-bg: #fef08a;
+    --focus-text: #854d0e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    height: 64px;
+    padding: 0 32px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .header-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .score-pill {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+  }
+
+  main {
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 28px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .hw-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .section-sub {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+  }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--bg);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .bank-chip {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+  }
+
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .q-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .q-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .q-text {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--text-main);
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .q-num {
+    font-weight: 800;
+    color: var(--primary);
+    margin-right: 6px;
+  }
+
+  .blank-box {
+    display: inline-block;
+    min-width: 118px;
+    text-align: center;
+    padding: 1px 10px;
+    border-radius: 7px;
+    background: #ffffff;
+    border: 1.5px dashed #94a3b8;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .blank-box.ok {
+    background: var(--correct-bg);
+    border: 1.5px solid var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .blank-box.err {
+    background: var(--wrong-bg);
+    border: 1.5px solid var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  .instant-answer {
+    font-size: 0.94rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 9px;
+    display: none;
+  }
+
+  .instant-answer.show-ok {
+    display: block;
+    background: var(--correct-bg);
+    color: var(--correct-text);
+  }
+
+  .instant-answer.show-err {
+    display: block;
+    background: var(--wrong-bg);
+    color: var(--wrong-text);
+  }
+
+  .actions-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .reset-btn {
+    padding: 11px 22px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .reset-btn:hover {
+    background: var(--primary-hover);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">Homework: Personality &amp; -ED / -ING</div>
+  <div class="header-badges">
+    <span class="tag">Level A2</span>
+    <span class="score-pill" id="totalScore">Total Correct: 0 / 16</span>
+  </div>
+</header>
+
+<main>
+  <!-- PART 1: CHARACTER VOCABULARY -->
+  <section class="hw-section">
+    <div class="section-header">
+      <h2 class="section-title">Part 1: Character &amp; Personality Vocabulary</h2>
+      <span class="section-sub">Choose the right word for each person and see the answer right away.</span>
+    </div>
+
+    <div class="word-bank">
+      <span class="bank-chip">serial womanizer</span>
+      <span class="bank-chip">aggressive</span>
+      <span class="bank-chip">dishonest</span>
+      <span class="bank-chip">unreliable</span>
+      <span class="bank-chip">immature</span>
+      <span class="bank-chip">selfish</span>
+      <span class="bank-chip">mean</span>
+      <span class="bank-chip">irresponsible</span>
+      <span class="bank-chip">talkative</span>
+      <span class="bank-chip">crybaby</span>
+    </div>
+
+    <div class="question-list" id="vocabList"></div>
+  </section>
+
+  <!-- PART 2: -ED vs. -ING ADJECTIVES -->
+  <section class="hw-section">
+    <div class="section-header">
+      <h2 class="section-title">Part 2: Mini-Tests (-ED vs. -ING)</h2>
+      <span class="section-sub">Pick the correct adjective form for feelings (-ed) or things/situations (-ing).</span>
+    </div>
+
+    <div class="question-list" id="grammarList"></div>
+
+    <div class="actions-bar">
+      <button class="reset-btn" onclick="resetAll()">Reset All Homework</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  const vocabQuestions = [
+    {
+      before: "Mark dates four different girls at the same time and never stays loyal. He is a ",
+      after: ".",
+      options: ["serial womanizer", "talkative", "crybaby"],
+      correct: 0,
+      note: "A serial womanizer dates many partners at the same time and is not faithful."
+    },
+    {
+      before: "When David gets angry, he shouts loudly and wants to fight. He can be very ",
+      after: ".",
+      options: ["selfish", "aggressive", "dishonest"],
+      correct: 1,
+      note: "Aggressive means ready to shout, fight, or attack."
+    },
+    {
+      before: "Julia tells lies to her boss and friends to get what she wants. She is ",
+      after: ".",
+      options: ["dishonest", "talkative", "unreliable"],
+      correct: 0,
+      note: "Dishonest means not telling the truth."
+    },
+    {
+      before: "Tom says he will come at 5 p.m., but he often forgets or arrives two hours late. He is ",
+      after: ".",
+      options: ["mean", "unreliable", "aggressive"],
+      correct: 1,
+      note: "Unreliable means you cannot trust the person to keep their word."
+    },
+    {
+      before: "Liam is 26, but he acts like a little kid and plays games all day. He is so ",
+      after: ".",
+      options: ["immature", "talkative", "dishonest"],
+      correct: 0,
+      note: "Immature means acting like a child instead of an adult."
+    },
+    {
+      before: "She never shares snacks with anyone and only thinks about herself. She is ",
+      after: ".",
+      options: ["selfish", "crybaby", "unreliable"],
+      correct: 0,
+      note: "Selfish means caring only about yourself and not others."
+    },
+    {
+      before: "Don't say unkind words to hurt people's feelings—nobody likes a ",
+      after: " person.",
+      options: ["talkative", "mean", "serial womanizer"],
+      correct: 1,
+      note: "Mean means unkind and hurting others."
+    },
+    {
+      before: "He forgets his work duties and misses important deadlines every week. He is ",
+      after: ".",
+      options: ["irresponsible", "talkative", "mean"],
+      correct: 0,
+      note: "Irresponsible means not doing your duties or keeping promises."
+    }
+  ];
+
+  const grammarQuestions = [
+    {
+      before: "Hearing bad news all day makes me feel really ",
+      after: ".",
+      options: ["depressed", "depressing"],
+      correct: 0,
+      note: "Depressed (-ed) describes your feeling inside."
+    },
+    {
+      before: "Watching a sad movie in the rain is quite ",
+      after: ".",
+      options: ["depressed", "depressing"],
+      correct: 1,
+      note: "Depressing (-ing) describes the situation/movie that causes the sad feeling."
+    },
+    {
+      before: "I was so ",
+      after: " when my alarm clock didn't ring this morning!",
+      options: ["annoyed", "annoying"],
+      correct: 0,
+      note: "Annoyed (-ed) describes how you felt."
+    },
+    {
+      before: "Loud construction noise outside my window is really ",
+      after: ".",
+      options: ["annoyed", "annoying"],
+      correct: 1,
+      note: "Annoying (-ing) describes the noise/thing that bothers you."
+    },
+    {
+      before: "Anna felt ",
+      after: " when she didn't understand the math homework.",
+      options: ["confused", "confusing"],
+      correct: 0,
+      note: "Confused (-ed) describes Anna's feeling."
+    },
+    {
+      before: "The train schedule in this city is very ",
+      after: " for tourists.",
+      options: ["confused", "confusing"],
+      correct: 1,
+      note: "Confusing (-ing) describes the schedule."
+    },
+    {
+      before: "He looked ",
+      after: " when he dropped his plate at the restaurant.",
+      options: ["embarrassed", "embarrassing"],
+      correct: 0,
+      note: "Embarrassed (-ed) describes how he felt."
+    },
+    {
+      before: "Forgetting your friend's name is an ",
+      after: " mistake.",
+      options: ["embarrassed", "embarrassing"],
+      correct: 1,
+      note: "Embarrassing (-ing) describes the mistake/situation."
+    }
+  ];
+
+  const vocabAnswers = new Array(vocabQuestions.length).fill(null);
+  const grammarAnswers = new Array(grammarQuestions.length).fill(null);
+
+  const vocabList = document.getElementById("vocabList");
+  const grammarList = document.getElementById("grammarList");
+  const totalScore = document.getElementById("totalScore");
+
+  function updateScore() {
+    let correctCount = 0;
+    vocabQuestions.forEach((q, i) => {
+      if (vocabAnswers[i] === q.correct) correctCount++;
+    });
+    grammarQuestions.forEach((q, i) => {
+      if (grammarAnswers[i] === q.correct) correctCount++;
+    });
+    const total = vocabQuestions.length + grammarQuestions.length;
+    totalScore.textContent = `Total Correct: ${correctCount} / ${total}`;
+  }
+
+  function pickVocab(qIdx, optIdx) {
+    vocabAnswers[qIdx] = optIdx;
+    renderVocab();
+    updateScore();
+  }
+
+  function pickGrammar(qIdx, optIdx) {
+    grammarAnswers[qIdx] = optIdx;
+    renderGrammar();
+    updateScore();
+  }
+
+  function buildQuestionHTML(item, qIdx, chosen, handlerName, numberOffset) {
+    const rightWord = item.options[item.correct];
+    let blankText = "________";
+    let blankClass = "blank-box";
+    let answerClass = "instant-answer";
+    let answerText = "";
+
+    if (chosen !== null) {
+      const pickedWord = item.options[chosen];
+      const isRight = chosen === item.correct;
+      blankText = pickedWord;
+      blankClass += isRight ? " ok" : " err";
+      if (isRight) {
+        answerClass += " show-ok";
+        answerText = `Answer: ${rightWord} — ${item.note}`;
+      } else {
+        answerClass += " show-err";
+        answerText = `You picked "${pickedWord}". Correct answer: ${rightWord} — ${item.note}`;
+      }
+    }
+
+    const buttonsHTML = item.options.map((opt, oIdx) => {
+      let btnClass = "opt-btn";
+      if (chosen === oIdx) {
+        btnClass += oIdx === item.correct ? " correct" : " wrong";
+      }
+      return `<button class="${btnClass}" onclick="${handlerName}(${qIdx}, ${oIdx})">${opt}</button>`;
+    }).join("");
+
+    return `
+      <div class="q-card">
+        <div class="q-top-row">
+          <div class="q-text">
+            <span class="q-num">${qIdx + 1 + numberOffset}.</span>
+            ${item.before}<span class="${blankClass}">${blankText}</span>${item.after}
+          </div>
+          <div class="options-row">
+            ${buttonsHTML}
+          </div>
+        </div>
+        <div class="${answerClass}">${answerText}</div>
+      </div>
+    `;
+  }
+
+  function renderVocab() {
+    vocabList.innerHTML = vocabQuestions
+      .map((item, idx) => buildQuestionHTML(item, idx, vocabAnswers[idx], "pickVocab", 0))
+      .join("");
+  }
+
+  function renderGrammar() {
+    grammarList.innerHTML = grammarQuestions
+      .map((item, idx) => buildQuestionHTML(item, idx, grammarAnswers[idx], "pickGrammar", vocabQuestions.length))
+      .join("");
+  }
+
+  function resetAll() {
+    vocabAnswers.fill(null);
+    grammarAnswers.fill(null);
+    renderVocab();
+    renderGrammar();
+    updateScore();
+  }
+
+  renderVocab();
+  renderGrammar();
+  updateScore();
+</script>
+
+</body>
+</html>
